@@ -1,0 +1,177 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+code {
+  font-family: 'Fira Code', 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Loading animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Utility classes */
+.loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/* Status indicator colors */
+.status-success { color: #4caf50; }
+.status-warning { color: #ff9800; }
+.status-error { color: #f44336; }
+.status-info { color: #2196f3; }
+
+.status-success-bg { background-color: #4caf50; }
+.status-warning-bg { background-color: #ff9800; }
+.status-error-bg { background-color: #f44336; }
+.status-info-bg { background-color: #2196f3; }
+
+/* Chart container styles */
+.chart-container {
+  position: relative;
+  height: 400px;
+  width: 100%;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* Data grid customizations */
+.MuiDataGrid-root {
+  background-color: #1a1a1a !important;
+  border: 1px solid #333 !important;
+  color: #ffffff !important;
+}
+
+.MuiDataGrid-columnHeaders {
+  background-color: #2a2a2a !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.MuiDataGrid-cell {
+  border-bottom: 1px solid #333 !important;
+}
+
+.MuiDataGrid-row:hover {
+  background-color: #2a2a2a !important;
+}
+
+/* Alert severity colors */
+.severity-low { 
+  color: #4caf50; 
+  background-color: rgba(76, 175, 80, 0.1) !important;
+}
+
+.severity-medium { 
+  color: #ff9800; 
+  background-color: rgba(255, 152, 0, 0.1) !important;
+}
+
+.severity-high { 
+  color: #f44336; 
+  background-color: rgba(244, 67, 54, 0.1) !important;
+}
+
+.severity-critical { 
+  color: #d32f2f; 
+  background-color: rgba(211, 47, 47, 0.1) !important;
+  font-weight: bold !important;
+}
+
+/* Network status indicators */
+.status-online {
+  color: #4caf50;
+}
+
+.status-offline {
+  color: #757575;
+}
+
+.status-monitoring {
+  color: #2196f3;
+}
+
+/* Anomaly indicators */
+.anomaly-true {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.anomaly-false {
+  color: #4caf50;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .chart-container {
+    height: 300px;
+  }
+  
+  .MuiDataGrid-root {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    height: 250px;
+    padding: 8px;
+  }
+}
